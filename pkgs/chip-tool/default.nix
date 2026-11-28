@@ -20,20 +20,20 @@
   readline,
 }:
 let
-  version = "1.5.1.0";
+  version = "1.6.1.0";
 
   src = fetchFromGitHub {
     owner = "project-chip";
     repo = "connectedhomeip";
-    rev = "v1.5.1.0";
-    hash = "sha256-U1LcoeZGY2RmSgH3CVMAO9UxFZPcpgWDbtRNdH1WDR0=";
+    rev = "v1.6.1.0";
+    hash = "sha256-R7NjfWTAHTVWLTkhs089AAU5WQse4XqtDt+NTDO56bU=";
   };
 
   openthreadSrc = fetchFromGitHub {
     owner = "openthread";
     repo = "openthread";
-    rev = "687cc3664875e1ef2e30c1df4cfc9c14754782a5";
-    hash = "sha256-5lPSjoP0u0A6R619jwAQrbKCYUH+B0RclnbL8yQThho=";
+    rev = "8bb5b30b2bd7c3e17101cfe9837d4ddf486502c3";
+    hash = "sha256-Cf9gSLwygE13jkXvY+IE4QHE7rOoRpse+5Xkfa7az4U=";
   };
 
   fetchedSubmoduleSources = [
@@ -52,44 +52,57 @@ let
     {
       path = "third_party/pigweed/repo";
       url = "https://github.com/google/pigweed.git";
-      rev = "abf16415ace60cd29691fc55c14a654975800c88";
-      hash = "sha256-AcKQqYefjat3BjoK+AMf7LaMLiZnBPiSKbuRswbhWk0=";
+      rev = "8bc35d07baf8000f8db57674a23c5e06f7516d79";
+      hash = "sha256-MgS6iinARHSJhzsLJ7pDxeANo16sRHiUz0UoO+4cTm4=";
     }
     {
       path = "third_party/perfetto/repo";
       url = "https://github.com/google/perfetto.git";
-      rev = "b9aca8fb0a7d4130e6ad0b33ca3d14abbc276185";
-      hash = "sha256-RcW7m0ejdJt4D77d0bvNsbwb1kU3fvF9fx7wVKyelFA=";
+      rev = "c1bbc165292877349b219a12498c1e768015a9e8";
+      hash = "sha256-JuE3JBKAKxbxEgAA3u6w6jVtSCkzXT7yOIFeRAZIWbw=";
     }
     {
       path = "third_party/lwip/repo";
       url = "https://github.com/lwip-tcpip/lwip.git";
-      rev = "4599f551dead9eac233b91c0b9ee5879f5d0620a";
-      hash = "sha256-mg+zatxp3F1lEpuZt//63NGcyjbxi5/Xs6gR5KAU2Fw=";
+      rev = "3d896ba0a37ff3ce73270ca5e230707fe47f60e3";
+      hash = "sha256-UDz+ptI/ssKb2HwmM3aE1XWtYcaGF/JmnVqnpa9CI38=";
     }
     {
       path = "third_party/libwebsockets/repo";
       url = "https://github.com/warmcat/libwebsockets";
-      rev = "edc6a44ea2f779a7291b8b155a2152cfd05ba863";
-      hash = "sha256-fFaM5J/PDiqtJ1Q9s+ZzIw9XY4x1psgjQYs4QMa6DcE=";
+      rev = "98fcfb5a3e24db7d7bfde2855e64d69a19382433";
+      hash = "sha256-VY5caFHEJY06Vb4abDKmfcL12lRkmk0auxb/4ZZwqqc=";
     }
     {
       path = "third_party/editline/repo";
       url = "https://github.com/troglobit/editline.git";
-      rev = "f735e4d1d566cac3caa4a5e248179d07f0babefd";
-      hash = "sha256-MUXxSmhpQd8CZdGGC6Ln9eci85E+GBhlNk28VHUvjaU=";
+      rev = "79c39d2756d02db6887b4669c45cce0eae05f9c8";
+      hash = "sha256-elREUDoHseXQzq0vXw6scz+FbyIgrt8BOrL1Qk5wOfE=";
     }
     {
       path = "third_party/nanopb/repo";
       url = "https://github.com/nanopb/nanopb.git";
-      rev = "671672b4d7994a9b07a307ae654885c7202ae886";
-      hash = "sha256-o0xbxAFj86EvnldHk7ao8ltBBzxm4TgkChvNVME6n78=";
+      rev = "98bf4db69897b53434f3d0ba72e0a3ab1a902824";
+      hash = "sha256-zXhUEajCZ24VA/S0pSFewz096s8rmhKARSWbSC5TdAg=";
     }
     {
       path = "third_party/jsoncpp/repo";
       url = "https://github.com/open-source-parsers/jsoncpp.git";
-      rev = "ca98c98457b1163cca1f7d8db62827c115fec6d1";
-      hash = "sha256-RX9ZV6zEn3RDN/n6FE4iJJ+MR1LB5vKbsQ/XmpqYbB0=";
+      rev = "8519b8381f3c741ad1421f88237b1deda0b11412";
+      hash = "sha256-5cH9G4/TVCM5HX6QSk3P4m5+cwuK4x8hP9FohBcmjik=";
+    }
+    {
+      path = "third_party/ot-commissioner/repo";
+      url = "https://github.com/openthread/ot-commissioner.git";
+      rev = "8922c6a5e8f5206cfb0c8f1b0b89b76abb6c5e10";
+      hash = "sha256-zawgvGSywZezS1ZIVUrIwP6zEMsC8lWLGJsDhXxvWhs=";
+      fetchSubmodules = true;
+    }
+    {
+      path = "third_party/uriparser/repo";
+      url = "https://github.com/uriparser/uriparser.git";
+      rev = "04d8b8df5e0c6bf6c06e472540c015943a613bd2";
+      hash = "sha256-k4hRy4kfsaxUNIITPNxzqVgl+AwiR1NpKcE9DtAbwxc=";
     }
   ];
 
@@ -269,6 +282,8 @@ stdenv.mkDerivation {
 
     runHook postInstallCheck
   '';
+
+  passthru.updateScript = ./update.sh;
 
   meta = with lib; {
     description = "Matter host tools from Project CHIP";

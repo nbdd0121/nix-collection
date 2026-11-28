@@ -7,7 +7,7 @@
   brow6el = pkgs.callPackage ./brow6el { };
   kernel-kup = pkgs.perlPackages.callPackage ./kernel-kup { };
   audio-share = pkgs.callPackage ./audio-share.nix { };
-  chip-tool = pkgs.callPackage ./chip-tool.nix { };
+  chip-tool = pkgs.callPackage ./chip-tool { };
   cargo-unmaintained = pkgs.callPackage ./cargo-unmaintained.nix { };
   hass-espsomfy-rts = pkgs.callPackage ./hass-espsomfy-rts.nix { };
   hass-tabbed-card = pkgs.callPackage ./hass-tabbed-card.nix { };
