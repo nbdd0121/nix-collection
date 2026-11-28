@@ -4,7 +4,7 @@
   buildHomeAssistantComponent,
   home-assistant,
 }:
-buildHomeAssistantComponent rec {
+(buildHomeAssistantComponent rec {
   owner = "rstrouse";
   domain = "espsomfy_rts";
   version = "2.4.7";
@@ -27,9 +27,17 @@ buildHomeAssistantComponent rec {
 
   dontBuild = true;
 
+  # Override default non-flake nix-update-script inherited from buildPythonPackage
+  passthru.updateScript = null;
+
   meta = with lib; {
     description = "Control your somfy shades in Home Assistant";
     homepage = "https://github.com/rstrouse/ESPSomfy-RTS-HA";
     license = licenses.unlicense;
   };
-}
+  # Re-declare version here so nix-update sees its source position in this repo rather than nixpkgs' buildHomeAssistantComponent
+}).overrideAttrs
+  (prev: {
+    inherit (prev) version;
+    __intentionallyOverridingVersion = true;
+  })
