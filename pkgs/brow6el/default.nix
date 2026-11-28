@@ -12,12 +12,12 @@
 }:
 stdenv.mkDerivation rec {
   pname = "brow6el";
-  version = "0.3.5";
+  version = "0.3.6";
 
   src = fetchgit {
     url = "https://tangled.org/janantos.tngl.sh/brow6el.git";
     rev = "refs/tags/v${version}";
-    hash = "sha256-XBmRqQUILhpCz0oFL6y03lrlCRgTn0nL8K57QBHPvDo=";
+    hash = "sha256-eFNPwr4JD20iZkxNqinckdwr8WbbCohcDMCN/ffad9U=";
   };
 
   nativeBuildInputs = [
@@ -67,6 +67,8 @@ stdenv.mkDerivation rec {
     # For some reason this rpath is missing
     patchelf --add-rpath ${lib.makeLibraryPath [ libGL ]} $out/libexec/brow6el/libGLESv2.so
   '';
+
+  passthru.updateScript = ./update.sh;
 
   meta = {
     description = "Minimalistic graphical terminal web browser using sixels.";

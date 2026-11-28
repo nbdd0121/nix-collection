@@ -4,7 +4,7 @@
   herdtools7 = pkgs.ocamlPackages.callPackage ./herdtools7 { };
   coccinelle4rust = pkgs.callPackage ./coccinelle4rust.nix { };
   breaktimer = pkgs.callPackage ./breaktimer.nix { };
-  brow6el = pkgs.callPackage ./brow6el.nix { };
+  brow6el = pkgs.callPackage ./brow6el { };
   kernel-kup = pkgs.perlPackages.callPackage ./kernel-kup { };
   audio-share = pkgs.callPackage ./audio-share.nix { };
   chip-tool = pkgs.callPackage ./chip-tool.nix { };
