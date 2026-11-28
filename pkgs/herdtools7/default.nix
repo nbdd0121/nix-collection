@@ -42,6 +42,8 @@ buildDunePackage rec {
     cp -r jingle/libdir $out/share/herdtools7/jingle
   '';
 
+  passthru.updateScript = ./update.sh;
+
   meta = with lib; {
     homepage = "https://github.com/herd/herdtools7";
     description = "The Herd toolsuite to deal with .cat memory models";
