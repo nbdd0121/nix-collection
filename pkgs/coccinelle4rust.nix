@@ -1,18 +1,20 @@
 {
   lib,
-  fetchgit,
+  fetchFromGitLab,
   rustPlatform,
   python3,
+  nix-update-script,
 }:
 rustPlatform.buildRustPackage {
   pname = "coccinelle4rust";
-  version = "0.1.0-unstable-20260615";
+  version = "0-unstable-2026-11-25";
 
-  src = fetchgit {
-    url = "https://gitlab.inria.fr/coccinelle/coccinelleforrust.git";
-    fetchSubmodules = false;
-    rev = "86de52a92354f2af5d2e3d204ccfbf97258c2b3b";
-    sha256 = "sha256-LN421TtYvy2D5SClYUDM1DZNehBT9xeSYDEPFPDm34o=";
+  src = fetchFromGitLab {
+    domain = "gitlab.inria.fr";
+    owner = "coccinelle";
+    repo = "coccinelleforrust";
+    rev = "fdcfd4ede9a5ce389257f425294f75cd536164b4";
+    hash = "sha256-3Mq8u4ATUN2+5XW2FJC0/PCUjXgSKcdZx35ycvtzrAQ=";
   };
 
   cargoHash = "sha256-fKbv1oau0UBGD1/n9TWCARhGKhvd3s2wliIS4fxZO6E=";
@@ -20,6 +22,13 @@ rustPlatform.buildRustPackage {
   nativeBuildInputs = [ python3 ];
 
   doCheck = false;
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--flake"
+      "--version=branch"
+    ];
+  };
 
   meta = with lib; {
     description = "Semantic patching tool for Rust";
