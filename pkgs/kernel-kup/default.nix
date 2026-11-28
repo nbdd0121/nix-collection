@@ -12,12 +12,12 @@
 }:
 stdenv.mkDerivation rec {
   pname = "kup";
-  version = "0.3.6";
+  version = "0.4.0";
 
   src = fetchgit {
     url = "git://git.kernel.org/pub/scm/utils/kup/kup.git";
     rev = "kup-${version}";
-    hash = "sha256-Q5kcni56M1Mp9f8IsQpCbD/16tC5MNQ8+R7NsMVBRcI=";
+    hash = "sha256-OIVmsptEBR3uuJhz3yv6GYdX8P5TUccWHuL0eJw6Y9I=";
   };
 
   buildInputs = [
@@ -42,4 +42,6 @@ stdenv.mkDerivation rec {
     mkdir $out/etc
     cp kup-server.cfg $out/etc
   '';
+
+  passthru.updateScript = ./update.sh;
 }

@@ -5,7 +5,7 @@
   coccinelle4rust = pkgs.callPackage ./coccinelle4rust.nix { };
   breaktimer = pkgs.callPackage ./breaktimer.nix { };
   brow6el = pkgs.callPackage ./brow6el.nix { };
-  kernel-kup = pkgs.perlPackages.callPackage ./kernel-kup.nix { };
+  kernel-kup = pkgs.perlPackages.callPackage ./kernel-kup { };
   audio-share = pkgs.callPackage ./audio-share.nix { };
   chip-tool = pkgs.callPackage ./chip-tool.nix { };
   cargo-unmaintained = pkgs.callPackage ./cargo-unmaintained.nix { };
