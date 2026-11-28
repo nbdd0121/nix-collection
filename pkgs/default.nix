@@ -1,6 +1,6 @@
 { pkgs }:
 {
-  inherit (pkgs.callPackage ./mongodb-bin.nix { }) mongodb-bin-7_0;
+  inherit (pkgs.callPackage ./mongodb-bin { }) mongodb-bin-7_0;
   herdtools7 = pkgs.ocamlPackages.callPackage ./herdtools7 { };
   coccinelle4rust = pkgs.callPackage ./coccinelle4rust.nix { };
   breaktimer = pkgs.callPackage ./breaktimer.nix { };
