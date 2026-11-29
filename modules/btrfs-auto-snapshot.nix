@@ -1,6 +1,5 @@
 {
   config,
-  pkgs,
   lib,
   ...
 }:
@@ -70,52 +69,28 @@ in
     };
   };
 
-  config = lib.mkIf cfg.enable (
-    let
-      mkService = label: keep: {
-        serviceConfig = {
-          Type = "oneshot";
-          ExecStart = "${pkgs.btrfs-auto-snapshot}/bin/btrfs-auto-snapshot -q -k ${toString keep} -l ${label} ${
-            lib.concatMapStringsSep " " lib.escapeShellArg cfg.subvolumes
-          }";
-        };
+  config = lib.mkIf (cfg.enable && cfg.subvolumes != [ ]) {
+    services.btrbk.instances.auto-snapshot = {
+      onCalendar = "*:0/15";
+      snapshotOnly = true;
+      settings = {
+        timestamp_format = "long";
+        snapshot_dir = ".btrfs";
+        snapshot_preserve_min = "${toString ((cfg.frequent * 15 + 59) / 60)}h";
+        snapshot_preserve = "${toString cfg.hourly}h ${toString cfg.daily}d ${toString cfg.weekly}w ${toString cfg.monthly}m";
+        volume = lib.listToAttrs (
+          map (subvol: {
+            name = toString subvol;
+            value.subvolume."." = { };
+          }) cfg.subvolumes
+        );
       };
-      timers = {
-        frequent = {
-          keep = cfg.frequent;
-          onCalendar = "*:0/15";
-        };
-        hourly = {
-          keep = cfg.hourly;
-          onCalendar = "hourly";
-        };
-        daily = {
-          keep = cfg.daily;
-          onCalendar = "daily";
-        };
-        weekly = {
-          keep = cfg.weekly;
-          onCalendar = "weekly";
-        };
-        monthly = {
-          keep = cfg.monthly;
-          onCalendar = "monthly";
-        };
-      };
-    in
-    {
-      systemd.services = lib.mapAttrs' (
-        label: t: lib.nameValuePair "btrfs-auto-snapshot-${label}" (mkService label t.keep)
-      ) timers;
+    };
 
-      systemd.timers = lib.mapAttrs' (
-        label: t:
-        lib.nameValuePair "btrfs-auto-snapshot-${label}" {
-          wantedBy = [ "timers.target" ];
-          timerConfig.OnCalendar = t.onCalendar;
-          timerConfig.Persistent = true;
-        }
-      ) timers;
-    }
-  );
+    systemd.tmpfiles.rules = map (
+      subvol: "d ${toString subvol}/.btrfs 0755 root root -"
+    ) cfg.subvolumes;
+
+    systemd.timers.btrbk-auto-snapshot.timerConfig.AccuracySec = lib.mkForce "1min";
+  };
 }
