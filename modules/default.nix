@@ -9,5 +9,6 @@
     ./kernel-fix
     ./btrfs-auto-snapshot.nix
     ./zfs-disable-tmpfile
+    ./home-assistant-declarative
   ];
 }
