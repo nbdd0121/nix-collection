@@ -40,7 +40,7 @@ let
 
   rust-bindgen-unwrapped =
     (pkgs.rust-bindgen-unwrapped.override {
-      inherit clang;
+      rustc = { inherit llvmPackages; };
     }).overrideAttrs
       (
         final: prev: rec {
