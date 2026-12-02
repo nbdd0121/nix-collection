@@ -69,23 +69,34 @@ def main() -> None:
             )
 
         raw_version = existing_raw.get("version")
-        if isinstance(raw_version, bool) or raw_version != STORAGE_VERSION:
+        if (
+            isinstance(raw_version, bool)
+            or not isinstance(raw_version, int)
+            or raw_version not in (1, 2, STORAGE_VERSION)
+        ):
             raise SystemExit(
                 f"Refusing to modify {storage_path}: expected storage version "
-                f"{STORAGE_VERSION}, got {raw_version!r}"
+                f"1, 2, or {STORAGE_VERSION}, got {raw_version!r}"
             )
 
         raw_minor_version = existing_raw.get("minor_version", 1)
+        min_minor_version = (
+            STORAGE_MINOR_VERSION if raw_version == STORAGE_VERSION else 1
+        )
         if (
             isinstance(raw_minor_version, bool)
             or not isinstance(raw_minor_version, int)
-            or raw_minor_version < STORAGE_MINOR_VERSION
+            or raw_minor_version < min_minor_version
         ):
             raise SystemExit(
                 f"Refusing to modify {storage_path}: unexpected minor_version "
-                f"{raw_minor_version!r} (expected >= {STORAGE_MINOR_VERSION})"
+                f"{raw_minor_version!r} (expected >= {min_minor_version})"
             )
-        out_minor_version = raw_minor_version
+        out_minor_version = (
+            raw_minor_version
+            if raw_version == STORAGE_VERSION
+            else STORAGE_MINOR_VERSION
+        )
 
         raw_data = existing_raw.get("data")
         if not isinstance(raw_data, dict):
@@ -94,12 +105,15 @@ def main() -> None:
             )
         existing_data = raw_data
 
-        raw_stable = existing_data.get("stable")
-        if not isinstance(raw_stable, dict):
-            raise SystemExit(
-                f"Refusing to modify {storage_path}: expected 'data.stable' to be a JSON object"
-            )
-        existing_stable = raw_stable
+        if raw_version == 1:
+            existing_stable = {k: v for k, v in raw_data.items() if k != "base_url"}
+        else:
+            raw_stable = existing_data.get("stable")
+            if not isinstance(raw_stable, dict):
+                raise SystemExit(
+                    f"Refusing to modify {storage_path}: expected 'data.stable' to be a JSON object"
+                )
+            existing_stable = raw_stable
 
     new_stable = {
         k: v
@@ -115,6 +129,7 @@ def main() -> None:
 
     unchanged = (
         existing_raw is not None
+        and existing_raw.get("version") == STORAGE_VERSION
         and existing_raw.get("minor_version", 1) == out_minor_version
         and existing_data.get("pending") is None
         and existing_data.get("yaml_migration_done") is True
