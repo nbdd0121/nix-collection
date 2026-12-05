@@ -16,4 +16,5 @@
   hass-tianqi = pkgs.callPackage ./hass-tianqi.nix { };
   ipt2socks = pkgs.callPackage ./ipt2socks.nix { };
   mullvad-upgrade-tunnel = pkgs.callPackage ./mullvad-upgrade-tunnel.nix { };
+  gemini-search-mcp = pkgs.callPackage ./gemini-search-mcp.nix { };
 }
