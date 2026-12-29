@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
   version = "0.3.6";
 
   src = fetchgit {
-    url = "https://tangled.org/janantos.tngl.sh/brow6el.git";
+    url = "https://tangled.org/janantos.tngl.sh/brow6el";
     rev = "refs/tags/v${version}";
     hash = "sha256-eFNPwr4JD20iZkxNqinckdwr8WbbCohcDMCN/ffad9U=";
   };
@@ -72,7 +72,7 @@ stdenv.mkDerivation rec {
 
   meta = {
     description = "Minimalistic graphical terminal web browser using sixels.";
-    homepage = "https://codeberg.org/janantos/brow6el";
+    homepage = "https://tangled.org/janantos.tngl.sh/brow6el";
     license = with lib.licenses; [ mit ];
     mainProgram = "brow6el";
     platforms = [ "x86_64-linux" ];
