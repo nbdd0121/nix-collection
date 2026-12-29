@@ -29,9 +29,13 @@ let
             outPath =
               # Massage `src` into a store path.
               if builtins.isPath src then
-                if dirOf (toString src) == builtins.storeDir then
-                  # If it's already a store path, don't copy it again.
-                  builtins.storePath src
+                let
+                  srcPath = toString src;
+                  storePrefix = builtins.storeDir + "/";
+                in
+                if builtins.substring 0 (builtins.stringLength storePrefix) srcPath == storePrefix then
+                  # Reuse store subdirectories; storePath is unavailable in pure eval.
+                  if builtins ? currentSystem then builtins.storePath src else srcPath
                 else
                   "${src}"
               else
