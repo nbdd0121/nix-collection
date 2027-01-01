@@ -2,6 +2,7 @@
   lib,
   fetchurl,
   buildDunePackage,
+  logs,
   menhir,
   menhirLib,
   zarith,
@@ -23,6 +24,7 @@ buildDunePackage rec {
   ];
 
   propagatedBuildInputs = [
+    logs
     menhirLib
     zarith
   ];
@@ -33,6 +35,12 @@ buildDunePackage rec {
 
   preBuild = ''
     ./version-gen.sh $out
+  '';
+
+  buildPhase = ''
+    runHook preBuild
+    dune build -p herdtools7,aslref -j "$NIX_BUILD_CORES" herdtools7.install
+    runHook postBuild
   '';
 
   postInstall = ''
