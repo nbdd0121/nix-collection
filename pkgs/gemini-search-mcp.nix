@@ -5,16 +5,16 @@
 }:
 buildGoModule rec {
   pname = "gemini-search-mcp";
-  version = "0.3.0";
+  version = "0.4.0";
 
   src = fetchFromGitHub {
     owner = "cwest";
     repo = "gemini-search-mcp";
     rev = "v${version}";
-    hash = "sha256-2oZach7dJb3FwcT53g42lNXxyC6tf1Zl3a2p5Hs9DLw=";
+    hash = "sha256-YhzpxvIRoftVjrr0RN7yIj7/W/mHnhC4nyA2qtHo6Jw=";
   };
 
-  vendorHash = "sha256-vTSEoM1MyqeoDubDj+TYubv0IJ5FYcWdnSGtxER34/k=";
+  vendorHash = "sha256-Uv+dJlu1F7lX93ZVHQxEG/9nQ09oB4ByDZw4Zhz63og=";
 
   subPackages = [ "." ];
 
