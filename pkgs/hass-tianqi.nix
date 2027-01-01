@@ -7,13 +7,13 @@
 (buildHomeAssistantComponent rec {
   owner = "hasscc";
   domain = "tianqi";
-  version = "0-unstable-2026-11-19";
+  version = "0-unstable-2026-12-30";
 
   src = fetchFromGitHub {
     inherit owner;
     repo = "tianqi";
-    rev = "38dd598acbff9f254c4e95b4655913337be6956e";
-    hash = "sha256-/SO99BM/tkMZYsuv1wlUFFQ5NzPxRCdH6SPNHqzc3HQ=";
+    rev = "013dd0821cb1e1ff6b26ccffeec605adff279b87";
+    hash = "sha256-vvzhKKyTfeUMIcJjkOzQGf/OPZakkHPLLLJLYOg4U+g=";
   };
 
   dontBuild = true;
