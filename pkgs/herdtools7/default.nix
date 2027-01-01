@@ -10,11 +10,11 @@
 
 buildDunePackage rec {
   pname = "herdtools7";
-  version = "7.58";
+  version = "7.59";
 
   src = fetchurl {
     url = "https://github.com/herd/herdtools7/archive/refs/tags/${version}.tar.gz";
-    hash = "sha256-G3J5hFfmeN7Hgc6RTEvYTca648PARM9CV9CXS/fwZq0=";
+    hash = "sha256-tmA3RI26tOY0meY8pz2w52l7auvZvRB3F02IfaoUhiY=";
   };
 
   nativeBuildInputs = [
